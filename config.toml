@@ -11,6 +11,11 @@ not_add_date = true
 path_to_archive = 'Архивы'
 archive_name = 'test_other'
 
+[test_desktop]
+#path_to_archive = 'C:/Users/Виталий/Desktop'
+path_to_archive = '%USERPROFILE%/Desktop'
+archive_name = ''
+
 ['Эл. Почта Тайм']
 path_to_archive = '_Эл. Почта Тайм'
 archive_name = '_Эл. Почта Тайм_Архив'

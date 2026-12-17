@@ -14,7 +14,9 @@ Added date to name file and added file to archive.
 
 from functools import lru_cache
 # import json
+import os
 from pathlib import Path
+import re
 import sys
 from time import sleep
 import tomllib
@@ -90,9 +92,26 @@ def read_config(target_path: Path) -> dict[str, Any]:
 
 def parse_config(config: dict[str, Any], section: str, target_path: Path) -> dict[str, Any]:
     config = config.get(section, config[CONFIG_MAIN_SECTION])
-    config['output_folder'] = target_path.joinpath(config.get('path_to_archive', ''))
+    processed_path_to_archive = get_path_to_archive(config)
+    # print(f'{processed_path_to_archive=}')
+    config['output_folder'] = target_path.joinpath(processed_path_to_archive)
     print_config(config)
     return config
+
+
+def get_path_to_archive(config: dict[str, Any]) -> str:
+    path_to_archive = config.get('path_to_archive', '')
+    if '%' in path_to_archive:
+        tpl = re.compile(r'(%.+?%)')
+        result = re.sub(tpl, environment_variable, path_to_archive)
+    else:
+        result = path_to_archive
+    return result
+
+
+def environment_variable(math: re.Match[str]) -> str:
+    print(f'{math=}')
+    return os.environ.get(math.group(0)[1:-1], math.group(0))
 
 
 def print_config(config: dict[str, Any]) -> None:
