@@ -2,9 +2,14 @@
 path_to_archive = 'Архивы'
 archive_name = 'supertest'
 
+[test]
+path_to_archive = 'Архивы'
+archive_name = 'supertest'
+not_add_date = true
+
 [test_other]
 path_to_archive = 'Архивы'
-archive_name = ''
+archive_name = 'test_other'
 
 ['Эл. Почта Тайм']
 path_to_archive = '_Эл. Почта Тайм'

@@ -36,10 +36,12 @@ archive_name = 'supertest'
 [filename]
 path_to_archive = 'Архивы'
 archive_name = 'filename'
+not_add_date = true
 ...
 ```
 ``path_to_archive`` : Path to archive (foldername)  
 ``archive_name`` : New archive name (is empty - default = filename)  
+``not_add_date`` : [optional], true - add_date_to_filename  
 ``[main]`` : default section  
 ``[filename]`` : section -  rule for filename  
 - !NOTE - if section name contains spaces or unicode, use quotes ['filename']

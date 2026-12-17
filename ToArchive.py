@@ -124,8 +124,12 @@ def main() -> None:
     cur_name = is_link(file_in)
     target_path = file_in.parent
     config = parse_config(read_config(target_path), section=cur_name.stem, target_path=target_path)
-    new_name = add_date_to_filename(cur_name)
-    cprint(f'20Архивируем файл ^14_{str(cur_name)} ^20_с новым именем ^13_{str(new_name.name)}')
+    if config.get('not_add_date', False):
+        new_name = cur_name
+        cprint(f'20Архивируем файл ^14_{str(cur_name)} ^20_со старым именем ')
+    else:
+        new_name = add_date_to_filename(cur_name)
+        cprint(f'20Архивируем файл ^14_{str(cur_name)} ^20_с новым именем ^13_{str(new_name.name)}')
     archive = add_to_archive(config, cur_name=cur_name, new_name=new_name)
     logger.info(f'Файл {str(cur_name.name)} добавлен в архив {str(archive)}')
 
